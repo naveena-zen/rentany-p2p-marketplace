@@ -190,7 +190,7 @@ npm run test:load             # 100-concurrent load benchmark
 > I implemented a **two-tier concurrency safety** mechanism. First, a distributed Redis `SETNX` lock keyed by item ID serializes booking attempts at the application layer. Second, within a Prisma `$transaction`, I perform a strict date-range overlap query on confirmed bookings before creating the reservation. I proved its resilience with a load test: 100 simultaneous concurrent requests for the exact same slot â†’ exactly **1 HTTP 201**, 99 Ã— **HTTP 409 Conflict**, zero double-bookings.
 
 ### Q: Why compile contract snapshots instead of referencing live templates?
-> Referencing live templates creates legal vulnerability â€” if an owner alters clause parameters after a booking is requested, active rentals would retroactively inherit modified terms. The contract engine **compiles and freezes** a JSON snapshot (`compiledClauses`) onto the Agreement at the moment of acceptance. Even if the owner modifies or deletes the template, the signed agreement's clauses remain completely immutable.
+> Referencing live templates creates legal vulnerability â€” if an owner alters clause parameters after a booking is requested, active rentals would retroactively inherit modified terms. The contract engine **compiles and freezes** a JSON snapshot (`compiledClauses`) onto the Agreement at the moment of acceptance. Even if the owner modifies or deletes the template.
 
 ### Q: How does the trust score engine differ from a simple review average?
 > Simple averages are vulnerable to manipulation and ignore recency. RentAny implements a **recomputable, explainable** trust algorithm (0â€“100). It incorporates an exponential time decay factor, weights each review by the reviewer's own trust score
