@@ -1,4 +1,4 @@
-# RentAny ðŸ›¡ï¸ â€” Peer-to-Peer Rental Marketplace
+# RentAny — Peer-to-Peer Rental Marketplace
 
 > **Production-grade full-stack P2P rental platform** with Solidity smart contract escrow, Redis concurrency locks, an explainable trust score engine, composable legal contracts, and binding arbitration resolution.
 
